@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.slivia.DashboardController" prefHeight="600" prefWidth="900">
+    <left>
+        <VBox spacing="25" style="-fx-background-color: #1E1E2F; -fx-padding: 30;">
+            <Label text="LEC Billing" style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Button fx:id="customersButton" text="Customer Management" onAction="#handleCustomers"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECF0F1; -fx-font-size: 16; -fx-pref-height: 50; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="billingButton" text="Billing &amp; Usage" onAction="#handleBilling"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECF0F1; -fx-font-size: 16; -fx-pref-height: 50; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="reportsButton" text="Reports &amp; Analytics" onAction="#handleReports"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ECF0F1; -fx-font-size: 16; -fx-pref-height: 50; -fx-alignment: CENTER_LEFT;"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-size: 14; -fx-pref-height: 45;"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane style="-fx-background-color: #F4F6F7;">
+            <Label text="Welcome to the Dashboard" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+        </StackPane>
+    </center>
+</BorderPane>

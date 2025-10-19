@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.slivia.BillingController"
+            prefHeight="650" prefWidth="950">
+
+    <top>
+        <HBox style="-fx-background-color: #1E1E2F; -fx-padding: 20;" alignment="CENTER_LEFT" spacing="20">
+            <Label text="Billing &amp; Usage Management"
+                   style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Add Customer" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+            <Button text="Settings" style="-fx-background-color: #7f8c8d; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="25" style="-fx-padding: 25; -fx-background-color: #F4F4F8;">
+            <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                <Label text="New Usage Entry" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+                <GridPane hgap="15" vgap="15">
+                    <Label text="Customer:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="customerComboBox" promptText="Select customer" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Usage (kWh):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="kwhUsedField" promptText="Enter kWh used" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Bill Amount:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="billAmountField" editable="false" style="-fx-background-color: #ECECEC;" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+                <HBox spacing="15">
+                    <Button fx:id="calculateButton" text="Calculate" onAction="#handleCalculateBill"
+                            style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-pref-width: 140; -fx-pref-height: 42;"/>
+                    <Button fx:id="recordButton" text="Record" onAction="#handleRecordUsage"
+                            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-pref-width: 120; -fx-pref-height: 42;"/>
+                    <Button fx:id="clearButton" text="Clear" onAction="#handleClear"
+                            style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-pref-width: 100; -fx-pref-height: 42;"/>
+                </HBox>
+                <VBox spacing="5" style="-fx-background-color: #FFFBEC; -fx-padding: 15; -fx-background-radius: 8;">
+                    <Label text="Tariff Rates" style="-fx-font-weight: bold; -fx-text-fill: #D35400;"/>
+                    <Label text="0 - 100 kWh → M1.20"/>
+                    <Label text="101 - 300 kWh → M1.50"/>
+                    <Label text="Above 300 kWh → M2.00"/>
+                </VBox>
+            </VBox>
+            <VBox spacing="15">
+                <Label text="Usage History" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Button fx:id="markPaidButton" text="Mark as Paid" onAction="#handleMarkAsPaid"
+                            style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-pref-width: 130; -fx-pref-height: 42;"/>
+                    <Label fx:id="selectedBillLabel" text="No bill selected" style="-fx-text-fill: #757575;"/>
+                </HBox>
+                <TableView fx:id="usageTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="dateColumn" text="Date" prefWidth="130"/>
+                        <TableColumn fx:id="usageColumn" text="kWh Used" prefWidth="100"/>
+                        <TableColumn fx:id="amountColumn" text="Bill Amount" prefWidth="130"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Total Paid:" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                    <Label fx:id="totalPaidLabel" text="M0.00" style="-fx-text-fill: #4CAF50; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

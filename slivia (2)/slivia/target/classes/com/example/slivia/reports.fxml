@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.slivia.ReportsController"
+            prefHeight="700" prefWidth="1000">
+
+
+    <top>
+        <HBox spacing="20" style="-fx-padding: 15; -fx-background-color: #2c3e50;" alignment="CENTER_LEFT">
+            <Label text="Reports &amp; Analytics"
+                   style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="From:" style="-fx-text-fill: white;"/>
+                <DatePicker fx:id="startDatePicker" prefWidth="140"/>
+                <Label text="To:" style="-fx-text-fill: white;"/>
+                <DatePicker fx:id="endDatePicker" prefWidth="140"/>
+                <ComboBox fx:id="reportTypeComboBox" prefWidth="160" promptText="Select Report"/>
+                <Button fx:id="generateButton" text="Generate" onAction="#handleGenerateReport"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+
+    <center>
+        <VBox spacing="25" style="-fx-padding: 20;">
+
+
+            <HBox spacing="20" alignment="CENTER">
+                <VBox spacing="5" style="-fx-padding: 20; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
+                    <Label text="Customers" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;"/>
+                    <Label fx:id="totalCustomersLabel" text="0"
+                           style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" style="-fx-padding: 20; -fx-background-color: #e8f8f5; -fx-background-radius: 10;">
+                    <Label text="Revenue" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;"/>
+                    <Label fx:id="totalRevenueLabel" text="M0.00"
+                           style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" style="-fx-padding: 20; -fx-background-color: #fef9e7; -fx-background-radius: 10;">
+                    <Label text="Pending Bills" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;"/>
+                    <Label fx:id="pendingBillsLabel" text="0"
+                           style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" style="-fx-padding: 20; -fx-background-color: #fdecea; -fx-background-radius: 10;">
+                    <Label text="Overdue Bills" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13;"/>
+                    <Label fx:id="overdueBillsLabel" text="0"
+                           style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+
+            <HBox spacing="20">
+                <VBox spacing="10" alignment="CENTER" style="-fx-background-color: #f9f9f9; -fx-padding: 15; -fx-background-radius: 10;">
+                    <Label text="Revenue Trends" style="-fx-font-weight: bold;"/>
+                    <BarChart fx:id="revenueChart" prefHeight="280" prefWidth="450">
+                        <xAxis>
+                            <CategoryAxis label="Month"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Revenue (M)"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox spacing="10" alignment="CENTER" style="-fx-background-color: #f9f9f9; -fx-padding: 15; -fx-background-radius: 10;">
+                    <Label text="Bill Distribution" style="-fx-font-weight: bold;"/>
+                    <PieChart fx:id="statusChart" prefHeight="280" prefWidth="450"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10">
+                <Label text="Report Details" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <TableView fx:id="reportTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="reportDateColumn" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="reportCustomerColumn" text="Customer" prefWidth="180"/>
+                        <TableColumn fx:id="reportUsageColumn" text="kWh Used" prefWidth="100"/>
+                        <TableColumn fx:id="reportAmountColumn" text="Amount" prefWidth="120"/>
+                        <TableColumn fx:id="reportStatusColumn" text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
